@@ -1,0 +1,613 @@
+/* ==========================================
+   VARIABLES Y CONFIGURACIÓN GLOBAL
+   ========================================== */
+:root {
+    --azul-dark: #002d5a;
+    --azul-bright: #0056b3;
+    --amarillo: #ffc107;
+    --verde: #28a745;
+    --blanco: #ffffff;
+    --gris-fondo: #f8f9fa;
+    --sombra-suave: 0 10px 30px rgba(0,0,0,0.08);
+    --sombra-fuerte: 0 15px 35px rgba(0,0,0,0.15);
+    --transicion: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--gris-fondo);
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================
+   HEADER / NAVEGACIÓN
+   ========================================== */
+.main-header {
+    background: var(--blanco);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+.nav-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-img {
+    height: 45px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--azul-dark);
+    font-weight: 600;
+    transition: var(--transicion);
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--azul-bright);
+}
+
+.btn-login-nav {
+    background: var(--amarillo);
+    padding: 8px 20px;
+    border-radius: 25px;
+    color: var(--azul-dark) !important;
+}
+
+/* ==========================================
+   NUEVO HERO PREMIUM
+   ========================================== */
+.hero-premium {
+    background: linear-gradient(135deg, var(--azul-dark) 0%, #004a8d 100%);
+    padding: 100px 0;
+    color: var(--blanco);
+    overflow: hidden;
+}
+
+.hero-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.badge-promo {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    color: var(--amarillo);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero-text h1 span {
+    color: var(--amarillo);
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 35px;
+    max-width: 500px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-whatsapp {
+    background: var(--verde);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
+    transition: var(--transicion);
+}
+
+.btn-whatsapp:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(40, 167, 69, 0.4);
+}
+
+.btn-secundario {
+    border: 2px solid var(--blanco);
+    color: var(--blanco);
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: var(--transicion);
+}
+
+.btn-secundario:hover {
+    background: var(--blanco);
+    color: var(--azul-dark);
+}
+
+.hero-image img {
+    max-width: 500px;
+    filter: drop-shadow(20px 20px 50px rgba(0,0,0,0.3));
+    animation: flotar 4s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* ==========================================
+   BARRA DE CONFIANZA (Trust Bar)
+   ========================================== */
+.trust-bar {
+    margin-top: -50px; /* Sube la barra para que toque el hero */
+    position: relative;
+    z-index: 10;
+}
+
+.trust-flex {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    background: var(--blanco);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: var(--sombra-suave);
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 20px;
+    border-right: 1px solid #eee;
+}
+
+.trust-item:last-child {
+    border-right: none;
+}
+
+.trust-item i {
+    font-size: 2rem;
+    color: var(--azul-bright);
+}
+
+.trust-item p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.2;
+}
+
+.trust-item strong {
+    color: var(--azul-dark);
+    font-size: 1.1rem;
+}
+
+/* ==========================================
+   TARJETAS DE SERVICIOS
+   ========================================== */
+.section-title {
+    text-align: center;
+    margin: 60px 0 40px;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    color: var(--azul-dark);
+}
+
+.grid-servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.s-card {
+    background: var(--blanco);
+    padding: 40px 30px;
+    border-radius: 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transicion);
+    border: 1px solid rgba(0,0,0,0.03);
+    box-shadow: var(--sombra-suave);
+}
+
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    background: #f0f7ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    transition: var(--transicion);
+}
+
+.icon-circle i {
+    font-size: 2rem;
+    color: var(--azul-bright);
+}
+
+.s-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--sombra-fuerte);
+}
+
+.s-card:hover .icon-circle {
+    background: var(--azul-bright);
+}
+
+.s-card:hover .icon-circle i {
+    color: var(--blanco);
+}
+
+/* ==========================================
+   BOTÓN FLOTANTE
+   ========================================== */
+.wsp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--verde);
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 2000;
+    text-decoration: none;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .hero-flex, .trust-flex {
+        flex-direction: column;
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .hero-text h1 { font-size: 2.5rem; }
+    .hero-actions { justify-content: center; }
+    .trust-item { border-right: none; border-bottom: 1px solid #eee; padding: 20px; }
+    .hero-image img { width: 100%; max-width: 300px; }
+}
+/* ==========================================
+   ESTILOS ESPECÍFICOS DE LOGIN
+   ========================================== */
+
+/* Fondo con degradado animado */
+.login-page {
+    background: linear-gradient(-45deg, #002d5a, #0056b3, #002d5a);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.login-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+.login-card-premium {
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.login-logo {
+    height: 50px;
+    margin-bottom: 20px;
+}
+
+.login-header h2 {
+    color: var(--azul-dark);
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+/* Selector de Roles (Pills) */
+.role-pills {
+    display: flex;
+    background: #f0f2f5;
+    padding: 5px;
+    border-radius: 50px;
+    margin-bottom: 30px;
+}
+
+.pill {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    border-radius: 50px;
+    background: transparent;
+    cursor: pointer;
+    font-weight: bold;
+    color: #666;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.pill.active {
+    background: white;
+    color: var(--azul-bright);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Inputs */
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--azul-dark);
+}
+
+.input-box {
+    position: relative;
+}
+
+.input-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 12px 12px 12px 45px;
+    border-radius: 12px;
+    border: 2px solid #eee;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-box input:focus {
+    border-color: var(--azul-bright);
+}
+
+/* Botón Submit */
+.btn-login-submit {
+    width: 100%;
+    background: var(--azul-bright);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-login-submit:hover {
+    background: var(--azul-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+}
+
+.form-options a {
+    color: var(--azul-bright);
+    text-decoration: none;
+}
+/* Estilos adicionales para la página de Servicios */
+.search-container {
+    margin: 30px auto 50px;
+    position: relative;
+    max-width: 600px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 18px 25px;
+    border-radius: 50px;
+    border: 2px solid #eee;
+    outline: none;
+    font-size: 1rem;
+    box-shadow: var(--sombra-suave);
+    transition: var(--transicion);
+}
+
+.search-container input:focus {
+    border-color: var(--azul-bright);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.search-container i {
+    position: absolute;
+    right: 25px;
+    top: 22px;
+    color: var(--azul-bright);
+    font-size: 1.2rem;
+}
+
+/* Panel de acción cuando seleccionas una tarjeta */
+.action-panel {
+    display: none;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    margin-top: 50px;
+    box-shadow: var(--sombra-fuerte);
+    border: 2px solid var(--verde);
+    animation: slideUp 0.4s ease-out;
+}
+
+.action-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.action-content i {
+    font-size: 3rem;
+    color: var(--verde);
+}
+
+.btn-confirmar {
+    background: var(--verde);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: var(--transicion);
+    margin-top: 10px;
+}
+
+.btn-confirmar:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+.s-card.seleccionada {
+    border: 2px solid var(--azul-bright);
+    background: #f0f7ff;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+/* Efecto de "presionado" en las tarjetas */
+.s-card:active {
+    transform: scale(0.92) !important;
+    background-color: #eef2f7;
+    transition: 0.1s;
+}
+
+/* Animación de entrada para el panel de confirmación */
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.action-panel {
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+/* Efecto de hundimiento al hacer clic */
+.s-card:active {
+    transform: scale(0.9) !important;
+    background-color: #f0f4f8 !important;
+    transition: transform 0.05s linear;
+}
+
+/* Brillo suave a la tarjeta seleccionada */
+.s-card.seleccionada {
+    border: 2px solid var(--azul-bright) !important;
+    box-shadow: 0 0 20px rgba(0, 86, 179, 0.2);
+    background: linear-gradient(to bottom, #ffffff, #f0f7ff);
+}
+/* Estado cerrado (por defecto) */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    padding: 0 22px; /* Sin padding vertical mientras está cerrado */
+    opacity: 0;
+}
+
+/* Estado cerrado (por defecto) */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    padding: 0 22px; /* Sin padding vertical mientras está cerrado */
+    opacity: 0;
+}
+
+/* Estado abierto (cuando tiene la clase .active) */
+.faq-item.active .faq-answer {
+    max-height: 500px; /* Un valor lo suficientemente alto */
+    padding: 15px 22px 22px 22px;
+    opacity: 1;
+}
+
+/* Rotación del icono */
+.faq-item.active i {
+    transform: rotate(180deg);
+}

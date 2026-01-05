@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Panel | NeedFix</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body style="background: #f4f7f6;">
+    <header class="main-header">
+        <nav class="container nav-flex">
+            <img src="./img/logo4.png" class="logo-img">
+            <button onclick="cerrarSesion()" class="btn-login-nav">CERRAR SESIÓN</button>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <h1>Hola, <span style="color: var(--azul-bright);">¡Bienvenido!</span></h1>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+            <div class="s-card" onclick="nuevoPedido()" style="cursor: pointer;">
+    <div class="icon-circle"><i class="fas fa-plus-circle"></i></div>
+    <h3>Nuevo Pedido</h3>
+    <p>Solicita un técnico ahora mismo</p>
+</div>
+            <div class="s-card">
+                <i class="fas fa-history"></i>
+                <h3>Mis Servicios</h3>
+                <p>Historial de reparaciones</p>
+            </div>
+        </div>
+        <div style="margin-top: 50px;">
+    <h3 style="color: var(--azul-dark); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+        <i class="fas fa-clock-rotate-left"></i> Mis Pedidos Recientes
+    </h3>
+    
+    <div id="contenedor-pedidos" style="display: flex; flex-direction: column; gap: 15px;">
+        </div>
+</div>
+    </main>
+    <footer id="dynamic-footer"></footer>
+    <script src="script.js"></script>
+    <div id="modalDetalle" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+    <div style="background: white; width: 90%; max-width: 450px; border-radius: 25px; padding: 30px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.2); animation: popIn 0.3s ease-out;">
+        <button onclick="cerrarModal()" style="position: absolute; top: 20px; right: 20px; border: none; background: none; font-size: 1.5rem; cursor: pointer; color: #888;">&times;</button>
+        
+        <div id="contenido-modal" style="text-align: center;">
+            </div>
+    </div>
+</div>
+
+<style>
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+</style>
+</body>
+</html>

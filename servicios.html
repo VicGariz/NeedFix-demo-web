@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios | NeedFix</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <nav class="container nav-flex">
+            <div class="logo">
+                <a href="index.html"><img src="./img/logo4.png" class="logo-img" alt="NeedFix"></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="servicios.html" class="active">SERVICIOS</a></li>
+                <li><a href="contacto.html">CONTACTO</a></li>
+                <li><a href="login.html" class="btn-login-nav">INGRESAR</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 60px 20px;">
+        <div class="section-title">
+            <h1 id="servicio-titulo-dinamico">Nuestros <span>Servicios</span></h1>
+            <p>Expertos certificados listos para ayudarte en Monterrey</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="buscadorServicios" onkeyup="filtrarServicios()" placeholder="¿Qué reparación necesitas? (ej. fuga, corto, llave)">
+            <i class="fas fa-search"></i>
+        </div>
+
+        <div class="grid-servicios" id="contenedor-servicios">
+            <div class="s-card" onclick="seleccionarServicio('Plomería', this)">
+                <div class="icon-circle"><i class="fas fa-faucet"></i></div>
+                <h3>Plomería</h3>
+                <p>Fugas de agua, boilers y drenajes.</p>
+            </div>
+            
+            <div class="s-card" onclick="seleccionarServicio('Electricidad', this)">
+                <div class="icon-circle"><i class="fas fa-bolt"></i></div>
+                <h3>Electricidad</h3>
+                <p>Cortos circuitos e instalaciones.</p>
+            </div>
+
+            <div class="s-card" onclick="seleccionarServicio('Cerrajería', this)">
+                <div class="icon-circle"><i class="fas fa-key"></i></div>
+                <h3>Cerrajería</h3>
+                <p>Aperturas y cambio de chapas.</p>
+            </div>
+
+            <div class="s-card" onclick="seleccionarServicio('Climas', this)">
+                <div class="icon-circle"><i class="fas fa-snowflake"></i></div>
+                <h3>Climas</h3>
+                <p>Mantenimiento y carga de gas.</p>
+            </div>
+
+            <div class="s-card" onclick="seleccionarServicio('Pintura', this)">
+                <div class="icon-circle"><i class="fas fa-paint-roller"></i></div>
+                <h3>Pintura</h3>
+                <p>Interiores, exteriores e impermeabilización.</p>
+            </div>
+
+            <div class="s-card" onclick="seleccionarServicio('Carpintería', this)">
+                <div class="icon-circle"><i class="fas fa-hammer"></i></div>
+                <h3>Carpintería</h3>
+                <p>Muebles, puertas y reparaciones.</p>
+            </div>
+        </div>
+
+        <div id="contenedor-accion-rapida" class="action-panel">
+            <div class="action-content">
+                <i class="fas fa-check-circle"></i>
+                <div>
+                    <p>Has seleccionado un servicio profesional.</p>
+                    <button onclick="solicitarTecnicoYa()" class="btn-confirmar">
+                        CONFIRMAR Y SOLICITAR TÉCNICO <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="dynamic-footer"></footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

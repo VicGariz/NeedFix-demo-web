@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | NeedFix Monterrey</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body style="background-color: #f8f9fa;">
+
+    <header class="main-header">
+        <nav class="container nav-flex">
+            <div class="logo">
+                <a href="index.html"><img src="./img/logo4.png" class="logo-img" alt="NeedFix"></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="servicios.html">SERVICIOS</a></li>
+                <li><a href="contacto.html" class="active">CONTACTO</a></li>
+                <li><a href="login.html" class="btn-login-nav">INGRESAR</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 60px 20px;">
+        <div class="section-title" style="text-align: center; margin-bottom: 50px;">
+            <h1 style="font-size: 2.8rem;">Estamos para <span style="color: var(--azul-bright);">Ayudarte</span></h1>
+            <p style="font-size: 1.1rem; color: #666;">¿Tienes dudas o necesitas un presupuesto especial? Escríbenos.</p>
+        </div>
+
+        <div class="contacto-wrapper" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: start;">
+            
+            <div class="card-contacto-premium" style="background: white; padding: 40px; border-radius: 25px; box-shadow: var(--sombra-suave); border: 1px solid #eee;">
+                <h3 style="margin-bottom: 25px; color: var(--azul-dark); font-size: 1.5rem;">Envíanos un mensaje</h3>
+                <form id="form-contacto" onsubmit="enviarMensaje(event)">
+                    <div class="input-group-contacto" style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #444;">Nombre Completo</label>
+                        <input type="text" id="nombre" required placeholder="Ej. Carlos Garza" style="width: 100%; padding: 14px; border-radius: 12px; border: 2px solid #f0f0f0; outline: none; transition: 0.3s;">
+                    </div>
+                    
+                    <div class="input-group-contacto" style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #444;">WhatsApp / Teléfono</label>
+                        <input type="tel" id="telefono" required placeholder="81 0000 0000" style="width: 100%; padding: 14px; border-radius: 12px; border: 2px solid #f0f0f0; outline: none;">
+                    </div>
+
+                    <div class="input-group-contacto" style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #444;">Asunto</label>
+                        <select id="asunto" style="width: 100%; padding: 14px; border-radius: 12px; border: 2px solid #f0f0f0; outline: none; background: white;">
+                            <option>Cotización de Proyecto</option>
+                            <option>Queja o Sugerencia</option>
+                            <option>Trabajar con nosotros</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group-contacto" style="margin-bottom: 25px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #444;">Mensaje</label>
+                        <textarea id="mensaje" rows="4" placeholder="¿En qué podemos ayudarte?" style="width: 100%; padding: 14px; border-radius: 12px; border: 2px solid #f0f0f0; outline: none; font-family: inherit;"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-cta" style="width: 100%; border: none; padding: 16px; font-size: 1rem; border-radius: 12px; cursor: pointer;">
+                        ENVIAR MENSAJE <i class="fas fa-paper-plane" style="margin-left: 10px;"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="info-contacto-sidebar">
+                <div style="background: var(--azul-dark); color: white; padding: 35px; border-radius: 25px; margin-bottom: 30px; box-shadow: var(--sombra-fuerte);">
+                    <h3 style="color: var(--amarillo); margin-bottom: 25px; font-size: 1.4rem;">Información Directa</h3>
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <p><i class="fas fa-phone-alt" style="color: var(--amarillo); width: 25px;"></i> 81 2345 6789</p>
+                        <p><i class="fab fa-whatsapp" style="color: var(--amarillo); width: 25px;"></i> 81 1234 5678 (WhatsApp)</p>
+                        <p><i class="fas fa-envelope" style="color: var(--amarillo); width: 25px;"></i> contacto@needfix.mx</p>
+                        <p><i class="fas fa-map-marker-alt" style="color: var(--amarillo); width: 25px;"></i> Av. Constitución 123, Monterrey.</p>
+                    </div>
+                </div>
+
+                <div id="mapa-oficina" style="height: 280px; border-radius: 25px; border: 4px solid white; box-shadow: var(--sombra-suave);"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer id="dynamic-footer"></footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Inicializar mapa de la oficina (Centro de Monterrey)
+        document.addEventListener('DOMContentLoaded', () => {
+            const mapOficina = L.map('mapa-oficina', {zoomControl: true}).setView([25.6667, -100.3167], 14);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapOficina);
+            
+            // Icono personalizado para el mapa
+            const pinIcon = L.divIcon({
+                html: '<i class="fas fa-map-pin" style="color: #d9534f; font-size: 30px;"></i>',
+                className: 'dummy',
+                iconSize: [30, 30],
+                iconAnchor: [15, 30]
+            });
+            
+            L.marker([25.6667, -100.3167], {icon: pinIcon}).addTo(mapOficina).bindPopup('Oficinas NeedFix Monterrey');
+        });
+
+        function enviarMensaje(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            alert(`¡Gracias ${nombre}! Tu mensaje ha sido enviado. Nos comunicaremos contigo a la brevedad.`);
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>

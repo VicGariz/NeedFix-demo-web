@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Únete a NeedFix | Registro de Usuario</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="login-page"> <div class="login-container">
+        <div class="login-card-premium">
+            <div class="login-header">
+                <a href="index.html">
+                    <img src="./img/logo4.png" alt="NeedFix Logo" class="login-logo">
+                </a>
+                <h2>Crea tu cuenta</h2>
+                <p class="subtitle">Únete a la red de mantenimiento más grande de Monterrey</p>
+            </div>
+
+            <form onsubmit="registrarUsuario(event)" class="login-form">
+                
+                <div class="input-group">
+                    <label>Nombre Completo</label>
+                    <div class="input-box">
+                        <i class="fas fa-user"></i>
+                        <input type="text" placeholder="Juan Pérez" required id="regNombre">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Teléfono (WhatsApp)</label>
+                    <div class="input-box">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" placeholder="81 1234 5678" required id="regTel">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Correo Electrónico</label>
+                    <div class="input-box">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" placeholder="correo@ejemplo.com" required id="regEmail">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Contraseña</label>
+                    <div class="input-box">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Mínimo 8 caracteres" required id="regPass">
+                    </div>
+                </div>
+
+                <p style="font-size: 0.75rem; color: #777; margin-bottom: 20px;">
+                    Al registrarte, aceptas nuestros <a href="privacidad.html" style="color: var(--azul-bright);">Términos y Privacidad</a>.
+                </p>
+
+                <button type="submit" class="btn-login-submit">
+                    CREAR MI CUENTA <i class="fas fa-user-plus"></i>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

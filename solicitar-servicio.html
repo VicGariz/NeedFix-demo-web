@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Solicitud | NeedFix</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body style="background: var(--gris-fondo);">
+
+    <header>
+        <nav class="container">
+            <a href="panel-cliente.html"><img src="./img/logo4.png" class="logo-img"></a>
+            <ul class="nav-links">
+                <li><a href="panel-cliente.html">Volver al Panel</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="max-width: 900px; padding-top: 40px;">
+        <div class="card">
+            <h2 style="color: var(--azul-dark); text-align: center;">¿Qué reparación necesitas?</h2>
+            <main class="container">
+    <div class="card">
+        <div id="section-location" style="display: none; margin-top: 30px; border-top: 1px solid #eee; padding-top: 30px;">
+            <h3 style="margin-bottom: 15px; color: var(--azul-dark);">
+                <i class="fas fa-map-marker-alt"></i> Confirma tu ubicación
+            </h3>
+            
+            <div id="map" style="height: 300px; border-radius: 15px; margin-bottom: 20px; border: 2px solid #ddd; z-index: 1;"></div>
+            
+            <button type="button" onclick="obtenerUbicacionReal()" class="btn-secundario" style="margin-bottom: 20px; width: 100%;">
+                <i class="fas fa-location-arrow"></i> Usar mi ubicación actual
+            </button>
+
+            <button type="button" onclick="irAConfirmar()" class="btn-cta" style="width: 100%; padding: 20px;">
+                CONTINUAR A DETALLES
+            </button>
+        </div>
+
+        </div>
+</main>
+            <div style="display: flex; justify-content: center; gap: 20px; margin: 30px 0;">
+                <div class="step-indicator active">1. Categoría</div>
+                <div class="step-indicator" id="step2">2. Detalles</div>
+                <div class="step-indicator" id="step3">3. Confirmar</div>
+            </div>
+
+            <div id="section-categories" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px;">
+                <div class="category-card" onclick="nextStep('Plomería', this)">
+                    <i class="fas fa-faucet"></i>
+                    <h4>Plomería</h4>
+                </div>
+                <div class="category-card" onclick="nextStep('Electricidad', this)">
+                    <i class="fas fa-bolt"></i>
+                    <h4>Electricidad</h4>
+                </div>
+                <div class="category-card" onclick="nextStep('Climas', this)">
+                    <i class="fas fa-snowflake"></i>
+                    <h4>Climas</h4>
+                </div>
+                <div class="category-card" onclick="nextStep('Pintura', this)">
+                    <i class="fas fa-paint-roller"></i>
+                    <h4>Pintura</h4>
+                </div>
+            </div>
+
+            <div id="section-details" style="display: none; margin-top: 30px; border-top: 1px solid #eee; padding-top: 30px;">
+                <h3 id="selected-title" style="margin-bottom: 20px; color: var(--azul-bright);"></h3>
+                <form onsubmit="finalizarSolicitud(event)">
+                    <label>Describe brevemente la falla:</label>
+                    <textarea id="issue-desc" placeholder="Ej. El lavabo gotea..." required style="width:100%; height:80px; padding:15px; border-radius:10px; border:2px solid #ddd; margin-bottom:20px;"></textarea>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label>Día preferido:</label>
+                            <input type="date" required style="width:100%; padding:12px; border-radius:10px; border:2px solid #ddd;">
+                        </div>
+                        <div>
+                            <label>Horario:</label>
+                            <select style="width:100%; padding:12px; border-radius:10px; border:2px solid #ddd;">
+                                <option>Urgente (Hoy mismo)</option>
+                                <option>Mañana (9am - 12pm)</option>
+                                <option>Tarde (2pm - 6pm)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-cta" style="width:100%; margin-top:30px; padding:20px;">
+                        CONFIRMAR SOLICITUD
+                    </button>
+                    
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

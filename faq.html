@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preguntas Frecuentes | NeedFix</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para el acordeón */
+        .faq-item {
+            background: white; 
+            margin-bottom: 15px; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            box-shadow: var(--sombra-suave);
+            border: 1px solid #eee;
+            transition: 0.3s;
+        }
+        .faq-item:hover {
+            box-shadow: var(--sombra-fuerte);
+            transform: translateY(-2px);
+        }
+        .faq-question {
+            width: 100%; 
+            padding: 22px; 
+            text-align: left; 
+            border: none; 
+            background: none; 
+            cursor: pointer; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            font-weight: 700; 
+            color: var(--azul-dark);
+            font-size: 1.1rem;
+            font-family: inherit;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            color: #666;
+            line-height: 1.6;
+            padding: 0 22px;
+            background: #fcfcfc;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 200px; /* Ajustar según largo de respuesta */
+            padding: 0 22px 22px 22px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .faq-item i {
+            transition: 0.3s;
+            color: var(--azul-bright);
+        }
+        .faq-item.active i {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body style="background: #f8f9fa;">
+
+    <header class="main-header">
+        <nav class="container nav-flex">
+            <div class="logo">
+                <a href="index.html"><img src="./img/logo4.png" alt="NeedFix Logo" class="logo-img"></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="servicios.html">SERVICIOS</a></li>
+                <li><a href="contacto.html">CONTACTO</a></li>
+                <li><a href="login.html" class="btn-login-nav">INGRESAR</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 60px 20px; max-width: 900px;">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h1 style="color: var(--azul-dark); font-size: 2.5rem;">Centro de <span style="color: var(--azul-bright);">Ayuda</span></h1>
+            <p style="color: #666; font-size: 1.1rem;">Todo lo que necesitas saber para usar NeedFix como un experto.</p>
+        </div>
+
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question">
+                    ¿Cómo solicito un técnico?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Es muy sencillo: regístrate como cliente, ve a tu panel principal y presiona el botón <strong>"Nuevo Pedido"</strong>. Elige la categoría (Plomería, Electricidad, etc.) y un técnico certificado se pondrá en contacto contigo de inmediato.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    ¿Los técnicos están certificados?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Sí, absolutamente. En NeedFix validamos rigurosamente la identidad, antecedentes y certificaciones técnicas de cada profesional antes de darles acceso a la plataforma. Tu seguridad es nuestra prioridad.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    ¿Qué métodos de pago aceptan?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Por el momento, el pago se realiza directamente al técnico al finalizar el trabajo. Puedes pagar en efectivo, transferencia bancaria o mediante las terminales móviles que algunos de nuestros técnicos portan.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    ¿Tienen garantía los trabajos?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    ¡Claro! Todos los servicios realizados a través de la plataforma cuentan con una <strong>garantía de satisfacción de 90 días</strong> contra cualquier defecto de instalación o mano de obra.
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; background: white; padding: 30px; border-radius: 20px; box-shadow: var(--sombra-suave);">
+            <p style="margin-bottom: 15px; font-size: 1.1rem;">¿Aún tienes dudas?</p>
+            <a href="contacto.html" class="btn-cta" style="text-decoration: none; display: inline-block

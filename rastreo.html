@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Rastreando Técnico | NeedFix</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        #map { height: 70vh; width: 100%; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .info-rastreo { 
+            background: white; padding: 20px; border-radius: 20px; 
+            margin-top: -50px; position: relative; z-index: 1000;
+            display: flex; align-items: center; gap: 20px; box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body style="background: #f4f7fa;">
+
+    <div class="container" style="padding: 20px;">
+        <h2 style="margin-bottom: 20px; color: var(--azul-dark);">
+            <i class="fas fa-map-marker-alt"></i> Tu técnico está en camino
+        </h2>
+        
+        <div id="map"></div>
+
+        <div class="info-rastreo">
+            <img src="https://i.pravatar.cc/80?u=tech1" style="border-radius: 50%; border: 3px solid var(--azul-bright);">
+            <div style="flex: 1;">
+                <h3 id="nombre-tech" style="margin: 0;">Juan Pérez</h3>
+                <p style="color: #666; margin: 5px 0;"><i class="fas fa-star" style="color: #ffc107;"></i> 4.9 (Plomero Experto)</p>
+                <span class="badge" style="background: #e1f5fe; color: #01579b; padding: 5px 10px; border-radius: 5px;">En camino - 8 min</span>
+            </div>
+            <a href="https://wa.me/528110000000" class="btn-whatsapp" style="padding: 15px;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+     <footer id="dynamic-footer"></footer>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Iniciar el mapa automáticamente al cargar
+        window.onload = iniciarMapaRastreo;
+    </script>
+</body>
+</html>

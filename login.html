@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Seguro | NeedFix</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="login-page">
+
+    <div class="login-container">
+        <div class="login-card-premium">
+            <div class="login-header">
+                <a href="index.html">
+                    <img src="./img/logo4.png" alt="NeedFix Logo" class="login-logo">
+                </a>
+                <h2>¡Bienvenido de nuevo!</h2>
+                <p class="subtitle">Selecciona tu perfil para ingresar</p>
+            </div>
+
+            <div class="role-pills">
+                <button type="button" id="btn-cliente" class="pill active" onclick="selectProfile('cliente', this)">
+                    <i class="fas fa-user"></i> Cliente
+                </button>
+                <button type="button" id="btn-tecnico" class="pill" onclick="selectProfile('tecnico', this)">
+                    <i class="fas fa-tools"></i> Técnico
+                </button>
+                <button type="button" id="btn-admin" class="pill" onclick="selectProfile('admin', this)">
+                    <i class="fas fa-user-shield"></i> Admin
+                </button>
+            </div>
+
+            <form onsubmit="realizarLogin(event)" class="login-form">
+                <div class="input-group">
+                    <label>Correo Electrónico</label>
+                    <div class="input-box">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" placeholder="ejemplo@needfix.mx" required id="userEmail">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Contraseña</label>
+                    <div class="input-box">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="••••••••" required id="userPass">
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label><input type="checkbox"> Recordarme</label>
+                    <a href="#">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" class="btn-login-submit">
+                    INGRESAR AL PANEL <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

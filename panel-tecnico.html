@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Técnico | NeedFix</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body style="background-color: #f0f2f5;">
+
+    <header class="main-header">
+        <nav class="container nav-flex">
+            <div class="logo">
+                <img src="./img/logo4.png" class="logo-img" alt="NeedFix">
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div class="user-info-header" style="text-align: right; color: white;">
+                    <small style="display: block; opacity: 0.8; font-size: 0.7rem;">TÉCNICO ACTIVO</small>
+                    <span style="font-weight: bold; color: var(--amarillo);">Juan Pérez</span>
+                </div>
+                <a href="#" onclick="cerrarSesion()" class="btn-login-nav" style="background: var(--rojo); border: none;">SALIR</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 30px 20px;">
+        
+        <div class="tech-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+            
+            <div class="tech-main-col">
+                
+                <div class="tech-card" style="background: white; padding: 20px; border-radius: 20px; box-shadow: var(--sombra-suave); margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h4 style="margin: 0; color: #444;">Estado de Conexión</h4>
+                        <p id="status-label" style="margin: 5px 0 0 0; color: #28a745; font-weight: bold; font-size: 0.9rem;">En línea - Recibiendo reportes</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked onchange="toggleDisponibilidad(this)">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="tech-card" style="background: white; padding: 30px; border-radius: 25px; box-shadow: var(--sombra-fuerte); border-left: 5px solid var(--azul-bright);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                        <span class="badge" style="background: #e3f2fd; color: var(--azul-bright); padding: 5px 15px; border-radius: 50px; font-weight: bold; font-size: 0.8rem;">TRABAJO ACTUAL</span>
+                        <span style="color: #888; font-size: 0.8rem;"><i class="far fa-clock"></i> Hace 5 mins</span>
+                    </div>
+                    
+                    <h2 style="margin: 0 0 10px 0; color: var(--azul-dark);">Reparación de Fuga de Agua</h2>
+                    <p style="color: #666; margin-bottom: 20px;"><i class="fas fa-map-marker-alt" style="color: var(--rojo);"></i> Col. San Jerónimo, Monterrey (a 2.5km)</p>
+                    
+                    <div class="cliente-info" style="background: #f8f9fa; padding: 15px; border-radius: 15px; display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
+                        <img src="https://i.pravatar.cc/50?u=cliente1" style="border-radius: 50%;">
+                        <div style="flex: 1;">
+                            <h4 style="margin: 0;">Ricardo Madero</h4>
+                            <p style="margin: 0; font-size: 0.85rem; color: #777;">Cliente Verificado</p>
+                        </div>
+                        <a href="tel:8100000000" style="color: #28a745; font-size: 1.2rem;"><i class="fas fa-phone-alt"></i></a>
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <button onclick="abrirWaze(25.67, -100.31)" class="btn-cta" style="flex: 1; background: #0056b3;">
+                            NAVEGAR <i class="fas fa-location-arrow"></i>
+                        </button>
+                        <button onclick="finalizarServicio()" class="btn-cta" style="flex: 1; background: #28a745;">
+                            TERMINAR <i class="fas fa-check"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-side-col">
+                <div id="map-tecnico" style="height: 300px; border-radius: 25px; margin-bottom: 25px; box-shadow: var(--sombra-suave); border: 5px solid white;"></div>
+                
+                <div style="background: var(--azul-dark); color: white; padding: 25px; border-radius: 25px; box-shadow: var(--sombra-fuerte);">
+                    <h4 style="color: var(--amarillo); margin-top: 0;">Resumen del Día</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 15px; text-align: center;">
+                            <span style="font-size: 1.5rem; font-weight: bold; display: block;">4</span>
+                            <small>Completados</small>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 15px; text-align: center;">
+                            <span style="font-size: 1.5rem; font-weight: bold; display: block; color: var(--amarillo);">$1,250</span>
+                            <small>Ganancia</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer id="dynamic-footer"></footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Inicialización del mapa enfocado en la zona de trabajo
+        document.addEventListener('DOMContentLoaded', () => {
+            const coordsServicio = [25.6811, -100.3511]; // Ejemplo: San Jerónimo
+            const mapT = L.map('map-tecnico', { zoomControl: false }).setView(coordsServicio, 14);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapT);
+            
+            // Marcador personalizado para el servicio
+            const iconServicio = L.divIcon({
+                html: '<i class="fas fa-tools" style="color: #0056b3; font-size: 24px;"></i>',
+                className: 'dummy', iconSize: [24, 24]
+            });
+            L.marker(coordsServicio, {icon: iconServicio}).addTo(mapT).bindPopup('Ubicación del Cliente').openPopup();
+        });
+
+        function toggleDisponibilidad(checkbox) {
+            const label = document.getElementById('status-label');
+            if(checkbox.checked) {
+                label.innerText = "En línea - Recibiendo reportes";
+                label.style.color = "#28a745";
+            } else {
+                label.innerText = "Desconectado - No visible";
+                label.style.color = "#dc3545";
+            }
+        }
+
+        function abrirWaze(lat, lng) {
+            window.open(`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`, '_blank');
+        }
+
+        function finalizarServicio() {
+            alert("¡Servicio completado con éxito! Se ha enviado la notificación al cliente.");
+        }
+    </script>

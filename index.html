@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeedFix | Mantenimiento Residencial en Monterrey</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <nav class="container nav-flex">
+            <div class="logo">
+                <img src="./img/logo4.png" class="logo-img" alt="NeedFix Logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">INICIO</a></li>
+                <li><a href="servicios.html">SERVICIOS</a></li>
+                <li><a href="contacto.html">CONTACTO</a></li>
+                <li><a href="login.html" class="btn-login-nav">INGRESAR</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-premium">
+        <div class="container hero-flex">
+            <div class="hero-text">
+                <span class="badge-promo">✨ Servicio garantizado en Monterrey</span>
+                <h1>NeedFix:<span> Tu técnico de confianza, a un clic de distancia.</span></h1>
+                <p>Plomería, Electricidad y Climas con técnicos certificados. Más de 20 años solucionando problemas en minutos.</p>
+                <div class="hero-actions">
+                    <a href="https://wa.me/528112345678" class="btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> COTIZAR AHORA
+                    </a>
+                    <a href="#servicios-populares" class="btn-secundario">Ver servicios</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="img/electrico.png" alt="Técnico de confianza">
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-bar">
+        <div class="container trust-flex">
+            <div class="trust-item">
+                <i class="fas fa-bolt"></i>
+                <p><strong>Llegada Rápida</strong><br>En menos de 60 min</p>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-shield-alt"></i>
+                <p><strong>Garantía Real</strong><br>90 días de protección</p>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-user-check"></i>
+                <p><strong>Certificados</strong><br>Técnicos verificados</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios-populares" class="services-section container">
+        <div class="section-title">
+            <h2>¿En qué te podemos ayudar?</h2>
+            <p>Selecciona una categoría para ver precios y técnicos disponibles</p>
+        </div>
+
+        <div class="grid-servicios">
+            <div class="s-card" onclick="seleccionarServicio('Plomería')">
+                <div class="icon-circle"><i class="fas fa-faucet"></i></div>
+                <h3>Plomería</h3>
+                <p>Fugas, boilers y tuberías.</p>
+            </div>
+            
+            <div class="s-card" onclick="seleccionarServicio('Electricidad')">
+                <div class="icon-circle"><i class="fas fa-bolt"></i></div>
+                <h3>Electricidad</h3>
+                <p>Cortos y cableado nuevo.</p>
+            </div>
+
+            <div class="s-card" onclick="seleccionarServicio('Cerrajería')">
+                <div class="icon-circle"><i class="fas fa-key"></i></div>
+                <h3>Cerrajería</h3>
+                <p>Aperturas e instalaciones.</p>
+            </div>
+
+            <div class="s-card" onclick="seleccionarServicio('Climas')">
+                <div class="icon-circle"><i class="fas fa-snowflake"></i></div>
+                <h3>Climas</h3>
+                <p>Mantenimiento y carga de gas.</p>
+            </div>
+
+            <div class="s-card" onclick="seleccionarServicio('Pintura')">
+                <div class="icon-circle"><i class="fas fa-paint-roller"></i></div>
+                <h3>Pintura</h3>
+                <p>Interiores e impermeabilizado.</p>
+            </div>
+
+            <div class="s-card" onclick="seleccionarServicio('Carpintería')">
+                <div class="icon-circle"><i class="fas fa-hammer"></i></div>
+                <h3>Carpintería</h3>
+                <p>Puertas, clósets y reparaciones.</p>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/528112345678" class="wsp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer id="dynamic-footer"></footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
